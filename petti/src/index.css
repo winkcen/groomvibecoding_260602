@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-[#4A4540] font-sans antialiased overflow-x-hidden min-h-screen;
+    background: linear-gradient(135deg, #FCF8F5 0%, #F5EFEB 100%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-title font-bold text-milktea-deep;
+  }
+}
+
+/* Glassmorphism Classes (Bright & Bubbly) */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 216, 208, 0.6);
+  box-shadow: 0 8px 30px rgba(138, 122, 113, 0.05);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(232, 216, 208, 0.7);
+  box-shadow: 0 10px 25px -5px rgba(138, 122, 113, 0.12), 0 8px 10px -6px rgba(138, 122, 113, 0.08);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(232, 216, 208, 0.8);
+  color: #4A4540;
+  transition: all 0.2s ease-in-out;
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(122, 154, 96, 0.5);
+  box-shadow: 0 0 12px rgba(122, 154, 96, 0.15);
+  outline: none;
+}
+
+/* Cute hand-written utility */
+.font-handwriting {
+  font-family: 'Gaegu', cursive;
+}
+
+/* Bright Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(138, 122, 113, 0.08);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(138, 122, 113, 0.2);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: background-color 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7A9A60; /* active matcha green */
+}
+
+/* Custom App Layout Fixes */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  text-align: left;
+  border: none;
+}
+
+/* Custom keyframes for extra premium micro-animations */
+@keyframes shake-tiny {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-0.8deg); }
+  75% { transform: rotate(0.8deg); }
+}
+
+.hover-shake:hover {
+  animation: shake-tiny 0.2s ease-in-out infinite;
+}
+
+@keyframes draw-food {
+  0% { transform: scale(0.3) rotate(0deg) translateY(0); opacity: 0; }
+  50% { transform: scale(1.15) rotate(180deg) translateY(-15px); opacity: 0.95; }
+  100% { transform: scale(1) rotate(360deg) translateY(0); opacity: 1; }
+}
+
+.animate-draw {
+  animation: draw-food 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Text glow effects (soft warm drop shadows) */
+.glow-text-matcha {
+  text-shadow: 0 1px 3px rgba(122, 154, 96, 0.15);
+}
+.glow-text-orange {
+  text-shadow: 0 1px 3px rgba(230, 159, 102, 0.15);
+}
+.glow-text-amber {
+  text-shadow: 0 1px 3px rgba(212, 163, 115, 0.15);
+}
+
